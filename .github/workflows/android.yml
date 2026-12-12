@@ -1,3 +1,4 @@
+
 name: Build Chess APK
 
 on:
@@ -29,6 +30,14 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y autoconf build-essential cmake git libffi-dev libltdl-dev libncurses5-dev libncursesw5-dev libssl-dev libtinfo5 libtool pkg-config python3-dev python3-venv unzip zip zlib1g-dev
+
+      - name: Configure Buildozer spec
+        run: |
+          sed -i 's/^# *android.api =.*/android.api = 36/' buildozer.spec
+          sed -i 's/^# *android.minapi =.*/android.minapi = 24/' buildozer.spec
+          sed -i 's/^# *android.build_tools_version =.*/android.build_tools_version = 36.0.0/' buildozer.spec
+          sed -i 's/^# *android.skip_update =.*/android.skip_update = True/' buildozer.spec
+          sed -i 's/^# *android.accept_sdk_license =.*/android.accept_sdk_license = True/' buildozer.spec
 
       - name: Install Buildozer
         run: |
