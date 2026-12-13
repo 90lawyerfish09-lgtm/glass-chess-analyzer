@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10131d">
+  <meta name="description" content="A glass-style chess analysis workspace.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <title>Glass Chess</title>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">♞</span><div><b>GLASS CHESS</b><small>analysis workspace</small></div></div>
+      <button id="installBtn" class="quiet" hidden>Install app</button>
+    </header>
+
+    <section class="workspace">
+      <section class="board-panel glass">
+        <div class="panel-heading"><div><span class="eyebrow">BOARD</span><h1>Game analysis</h1></div><span id="turnLabel" class="turn-pill">White to move</span></div>
+        <div class="board-wrap">
+          <div class="eval-track"><div id="evalFill" class="eval-fill"></div><span id="evalText">—</span></div>
+          <div id="board" class="board" aria-label="Chessboard"></div>
+        </div>
+        <div class="board-controls">
+          <button id="firstBtn" aria-label="First move">|◀</button>
+          <button id="prevBtn" aria-label="Previous move">◀</button>
+          <button id="nextBtn" aria-label="Next move">▶</button>
+          <button id="lastBtn" aria-label="Last move">▶|</button>
+          <button id="flipBtn" class="quiet">Flip board</button>
+        </div>
+        <div class="status-line" id="status">Tap a piece, then tap its destination.</div>
+      </section>
+
+      <aside class="side-column">
+        <section class="glass card">
+          <div class="panel-heading"><div><span class="eyebrow">POSITION</span><h2>Move history</h2></div><span class="count" id="plyCount">0 plies</span></div>
+          <div id="moves" class="moves"><p class="muted">Your moves will appear here.</p></div>
+        </section>
+        <section class="glass card">
+          <span class="eyebrow">ENGINE</span><h2>Stockfish analysis</h2>
+          <div class="engine-state"><span class="pulse"></span><b>Engine not connected yet</b></div>
+          <p class="muted small">The PWA shell is ready. The next step is adding a browser-compatible Stockfish WebAssembly engine and live evaluation.</p>
+          <div class="engine-row"><span>Best line</span><b>—</b></div>
+          <div class="engine-row"><span>Evaluation</span><b>—</b></div>
+        </section>
+        <section class="glass card import-card">
+          <span class="eyebrow">IMPORT</span><h2>Load a game</h2>
+          <textarea id="pgnInput" placeholder="Paste a PGN game here…"></textarea>
+          <div class="actions">
+            <button id="loadPgnBtn" class="primary">Import PGN</button>
+            <label class="file-button">Choose .pgn<input id="pgnFile" type="file" accept=".pgn,text/plain"></label>
+          </div>
+          <button id="resetBtn" class="text-button">New game</button>
+        </section>
+      </aside>
+    </section>
+    <footer>Runs in your browser · No account required</footer>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
